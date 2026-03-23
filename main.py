@@ -9,6 +9,7 @@ import io, base64, numpy as np, cv2
 from groq import Groq
 from dotenv import load_dotenv
 import os
+import io, base64, numpy as np, cv2, re 
 
 load_dotenv()
 
@@ -40,7 +41,6 @@ Use plain language. No medical jargon. Be direct and specific."""
     text = response.choices[0].message.content.strip()
     text = re.sub(r'\*\*(.*?)\*\*', r'\1', text)  # strip markdown bold
     return text
-    return response.choices[0].message.content.strip()
 
 # ────────────────────────────────────────────────────────────────────────────
 
